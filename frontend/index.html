@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerMatch AI | Smart Career Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+
+            <a href="#home" class="logo">
+                ✦ CareerMatch<span>AI</span>
+            </a>
+
+            <nav class="navbar">
+                <a href="#home">Home</a>
+                <a href="#analyzer">CV Analyzer</a>
+                <a href="#features">Features</a>
+                <a href="#results">Results</a>
+            </nav>
+
+            <a href="#analyzer" class="nav-button">
+                Get Started →
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="container hero-content">
+
+            <span class="hero-badge">
+                AI Powered Career Assistant
+            </span>
+
+            <h1>
+                Build Your Future With
+                <span>CareerMatch AI</span>
+            </h1>
+
+            <p>
+                Analyze your CV, discover your strengths,
+                and find the career opportunities that match your skills.
+            </p>
+
+            <a href="#analyzer" class="primary-button">
+                Analyze Your CV →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CV Analyzer Section -->
+    <section class="analyzer-section" id="analyzer">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2>Start Your Career Analysis</h2>
+
+                <p>
+                    Upload your CV and let AI discover your potential.
+                </p>
+
+            </div>
+
+
+            <div class="analyzer-card">
+
+                <form id="cvForm">
+
+                    <!-- PDF Upload -->
+                    <div class="upload-box">
+
+                        <input
+                            type="file"
+                            id="cvFile"
+                            name="cv"
+                            accept=".pdf,application/pdf"
+                            hidden
+                            required
+                        >
+
+                        <label for="cvFile" class="upload-label">
+
+                            <span class="upload-icon">↑</span>
+
+                            <h3>Upload Your CV</h3>
+
+                            <p>
+                                Drag and drop your PDF file here
+                                or click to browse.
+                            </p>
+
+                            <small>
+                                PDF files only · Maximum 5 MB
+                            </small>
+
+                            <p id="fileName">
+                                No file selected
+                            </p>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- Job Role -->
+                    <div class="form-group">
+
+                        <label for="jobRole">
+                            Target Job Role
+                        </label>
+
+                        <select id="jobRole" name="jobRole" required>
+
+                            <option value="Cybersecurity">
+                                Cybersecurity
+                            </option>
+
+                            <option value="Software Development">
+                                Software Development
+                            </option>
+
+                            <option value="Web Development">
+                                Web Development
+                            </option>
+
+                            <option value="Data Analysis">
+                                Data Analysis
+                            </option>
+
+                            <option value="Network Engineering">
+                                Network Engineering
+                            </option>
+
+                            <option value="Artificial Intelligence">
+                                Artificial Intelligence
+                            </option>
+
+                            <option value="IT Support">
+                                IT Support
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Submit -->
+                    <button
+                        type="submit"
+                        id="analyzeBtn"
+                        class="analyze-button"
+                    >
+                        Analyze My CV
+                    </button>
+
+                </form>
+
+
+                <!-- Loading -->
+                <div id="loading" style="display: none;">
+
+                    <div class="loader"></div>
+
+                    <p>
+                        AI is analyzing your CV...
+                        Please wait.
+                    </p>
+
+                </div>
+
+
+                <!-- Error -->
+                <div
+                    id="errorMessage"
+                    class="error-message"
+                    style="display: none;"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Results Section -->
+    <section
+        class="results-section"
+        id="results"
+        style="display: none;"
+    >
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2>Your CV Analysis Results</h2>
+
+                <p>
+                    Here is your personalized career analysis.
+                </p>
+
+            </div>
+
+
+            <!-- Score Cards -->
+            <div class="scores-container">
+
+                <div class="score-card">
+
+                    <h3>CV Score</h3>
+
+                    <div class="score-number" id="cvScore">
+                        0%
+                    </div>
+
+                    <p>Overall CV Quality</p>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <h3>Best Match</h3>
+
+                    <div class="score-number" id="matchScore">
+                        0%
+                    </div>
+
+                    <p>Job Compatibility</p>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <h3>Skills Found</h3>
+
+                    <div class="score-number" id="skillsCount">
+                        0
+                    </div>
+
+                    <p>Detected Skills</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Candidate Information -->
+            <div class="result-card">
+
+                <h2>Candidate Information</h2>
+
+                <div id="candidateInfo"></div>
+
+            </div>
+
+
+            <!-- Skills -->
+            <div class="result-card">
+
+                <h2>Your Skills</h2>
+
+                <div id="skillsList" class="skills-list"></div>
+
+            </div>
+
+
+            <!-- Job Matches -->
+            <div class="result-card">
+
+                <h2>Recommended Job Matches</h2>
+
+                <div id="jobsList"></div>
+
+            </div>
+
+
+            <!-- Skill Gap Analysis -->
+            <div class="result-card">
+
+                <h2>Skill Gap Analysis</h2>
+
+                <p>
+                    Discover the skills you already have
+                    and the skills you can improve.
+                </p>
+
+                <div id="skillAnalysis"></div>
+
+            </div>
+
+
+            <!-- Learning Roadmap -->
+            <div class="result-card">
+
+                <h2>Your Learning Roadmap</h2>
+
+                <p>
+                    Follow these steps to improve your skills
+                    and prepare for your target career.
+                </p>
+
+                <div id="learningRoadmap"></div>
+
+            </div>
+
+
+            <!-- Recommendations -->
+            <div class="result-card">
+
+                <h2>AI Recommendations</h2>
+
+                <div id="recommendations"></div>
+
+            </div>
+
+
+            <!-- Report Actions -->
+            <div class="report-actions">
+
+                <button
+                    type="button"
+                    id="downloadReport"
+                >
+                    Download Analysis Report ↓
+                </button>
+
+                <button
+                    type="button"
+                    onclick="location.href='#analyzer'"
+                >
+                    Analyze Another CV ↻
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2>What CareerMatch AI Offers</h2>
+
+                <p>
+                    Smart tools to help you take the next step
+                    in your career.
+                </p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">📄</div>
+
+                    <h3>CV Analysis</h3>
+
+                    <p>
+                        Analyze your CV and discover its strengths
+                        and weaknesses.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🎯</div>
+
+                    <h3>Job Matching</h3>
+
+                    <p>
+                        Find career opportunities that match
+                        your skills and interests.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🧠</div>
+
+                    <h3>Skill Gap Analysis</h3>
+
+                    <p>
+                        Identify missing skills and understand
+                        what you need to improve.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🚀</div>
+
+                    <h3>Learning Roadmap</h3>
+
+                    <p>
+                        Get a learning roadmap to help you
+                        develop your professional skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <h3>✦ CareerMatch AI</h3>
+
+            <p>
+                Discover your potential. Build your future.
+            </p>
+
+            <p class="copyright">
+                © 2026 CareerMatch AI. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
